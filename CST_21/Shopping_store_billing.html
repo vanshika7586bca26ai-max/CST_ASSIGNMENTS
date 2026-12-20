@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing System</title>
+</head>
+<body>
+
+<h1>Shopping Store Billing System</h1>
+
+<script>
+
+let customerName = prompt("Enter customer name");
+let purchaseAmount = Number(prompt("Enter purchase amount"));
+
+let isPremiumMember = confirm("Are you a premium member?");
+
+let discountAmount = 0;
+let finalPayableAmount;
+
+let customer = {
+    name: customerName,
+    membership: isPremiumMember
+};
+
+let items = ["Laptop", "Mobile", "Headphones"];
+
+
+let num = 100;
+let str = "Shopping";
+let bool = true;
+let nul = null;
+let und;
+let obj = { name: "Customer" };
+let arr = ["Laptop", "Mobile"];
+
+
+let eligible = purchaseAmount >= 2000;
+
+let check = isPremiumMember && eligible;
+
+discountAmount = purchaseAmount < 2000 ? 0 :
+    isPremiumMember ? purchaseAmount * 0.20 :
+    purchaseAmount * 0.10;
+
+finalPayableAmount = purchaseAmount - discountAmount;
+
+finalPayableAmount += 0;
+
+alert(
+    "SHOPPING BILL\n\n" +
+    "Customer Name: " + customerName +
+    "\nPurchase Amount: ₹" + purchaseAmount +
+    "\nPremium Member: " + isPremiumMember +
+    "\nEligible for ₹2000 limit: " + eligible +
+    "\nPremium & Eligible: " + check +
+    "\nDiscount Amount: ₹" + discountAmount +
+    "\nFinal Payable Amount: ₹" + finalPayableAmount
+);
+
+</script>
+
+</body>
+</html>
